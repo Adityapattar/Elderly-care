@@ -1,6 +1,6 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Heart, Menu, Activity, Bell, Settings } from "lucide-react";
+import { Heart, Menu, Activity, Bell, Settings, Bot } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -47,6 +47,14 @@ const Header = () => {
               >
                 <Activity className="h-4 w-4 mr-2" />
                 Trends
+              </Button>
+              <Button 
+                variant={location.pathname === '/assistant' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => navigate('/assistant')}
+              >
+                <Bot className="h-4 w-4 mr-2" />
+                AI Assistant
               </Button>
               <Button 
                 variant={location.pathname === '/settings' ? 'default' : 'ghost'}
@@ -110,6 +118,14 @@ const Header = () => {
                   >
                     <Activity className="h-4 w-4 mr-2" />
                     Trends
+                  </Button>
+                  <Button 
+                    variant={location.pathname === '/assistant' ? 'default' : 'ghost'}
+                    className="w-full justify-start"
+                    onClick={() => { navigate('/assistant'); setMobileMenuOpen(false); }}
+                  >
+                    <Bot className="h-4 w-4 mr-2" />
+                    AI Assistant
                   </Button>
                   <Button 
                     variant={location.pathname === '/settings' ? 'default' : 'ghost'}

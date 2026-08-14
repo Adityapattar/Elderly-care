@@ -14,6 +14,7 @@ import Alerts from "./pages/Alerts";
 import AlertDetail from "./pages/AlertDetail";
 import ActivityTrends from "./pages/ActivityTrends";
 import Settings from "./pages/Settings";
+import AiAssistant from "./pages/AiAssistant";
 import NotFound from "./pages/NotFound";
 
 // 👇 import the webcam component
@@ -68,6 +69,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Settings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/assistant"
+              element={
+                <ProtectedRoute>
+                  <AiAssistant />
                 </ProtectedRoute>
               }
             />
